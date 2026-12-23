@@ -13,7 +13,17 @@ pip install -r requirements.txt
 
 Then create the appopriate Docker container running MiniO bucket storage:
 ```bash
-docker run -d -p "9000:9000" -p "9001:9001" --name minio  -e "MINIO_ROOT_USER=root" -e "MINIO_ROOT_PASSWORD=password" quay.io/minio/minio server /home/shared --address :9000 --console-address :9001
+docker run -d \
+  --name minio \
+  --restart unless-stopped \
+  -p 9000:9000 \
+  -p 9001:9001 \
+  -e MINIO_ROOT_USER=admin \
+  -e MINIO_ROOT_PASSWORD='password' \
+  -e MINIO_UPDATE=off \
+  -v minio-data:/data \
+  docker.io/pgsty/silo \
+  server /data --console-address ":9001"
 ```
 
 Then you can run examples as:
